@@ -1,0 +1,19 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+
+type: pipeline
+
+experiment_name: SKCT_727823tuam018_pipeline
+
+jobs:
+
+  data_prep:
+    command: python data_prep.py
+    environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu@latest
+
+  train:
+    command: python train_pipeline.py
+    environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu@latest
+
+  evaluate:
+    command: python evaluate.py
+    environment: azureml:AzureML-sklearn-1.0-ubuntu20.04-py38-cpu@latest
